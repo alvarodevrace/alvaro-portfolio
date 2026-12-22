@@ -32,7 +32,7 @@ export interface ProjectEntry {
   name: string;
   description: string;
   stack: string[];
-  url: string;
+  url?: string;
   client?: string;
   logo?: string;
   highlight?: string;
@@ -148,7 +148,6 @@ export const PROJECTS: ProjectEntry[] = [
     description:
       'Sistema de gestión completo para un gym. Panel admin Angular 18, BFF NestJS, Supabase y workflows n8n para cobros, WhatsApp y Telegram.',
     stack: ['Angular', 'NestJS', 'Supabase', 'n8n', 'Docker'],
-    url: 'https://jauriacrossfitness.com',
     client: 'Jauría CrossFit',
     logo: 'assets/jauria-logo.png',
     highlight: 'Automatizaciones con n8n para cobros, recordatorios, WhatsApp y Telegram',
@@ -158,7 +157,6 @@ export const PROJECTS: ProjectEntry[] = [
     description:
       'Portal de contenido y herramientas para freelancers de LATAM que cobran al exterior. Calculadoras, comparadores y contenido SEO enfocado en monetización orgánica.',
     stack: ['SEO', 'Contenido', 'Calculadoras', 'Monetización'],
-    url: 'https://cobroslatam.com',
     client: 'CobrosLatam',
     logo: 'assets/cobroslatam-logo.png',
     highlight: 'Estrategia de contenido y utilidades para captar tráfico orgánico de intención alta',
@@ -168,7 +166,6 @@ export const PROJECTS: ProjectEntry[] = [
     description:
       'Suite de herramientas online para usuarios y emprendedores de LATAM. Calculadoras, conversores y recursos prácticos diseñados para resolver tareas útiles del día a día.',
     stack: ['Herramientas web', 'SEO', 'Contenido', 'UX'],
-    url: 'https://utilboxes.org',
     client: 'UtilBoxes',
     logo: 'assets/utilboxes-logo.png',
     highlight: 'Producto orientado a utilidad directa, retención y crecimiento por búsqueda orgánica',

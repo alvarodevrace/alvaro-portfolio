@@ -7,46 +7,58 @@
 
     <div class="project-grid">
       @for (project of projects; track project.name; let i = $index) {
-        <a
-          class="project-card-link"
-          [href]="project.url"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="'Abrir proyecto ' + project.name"
-          appScrollReveal
-          [revealDelay]="i * 80"
-        >
-        <article class="project-card">
-          <div class="project-topline">
-            <span>Proyecto destacado / cliente real</span>
-            <span class="project-cta">Abrir sitio</span>
+        @if (project.url) {
+          <a
+            class="project-card-link"
+            [href]="project.url"
+            target="_blank"
+            rel="noreferrer"
+            [attr.aria-label]="'Abrir proyecto ' + project.name"
+            appScrollReveal
+            [revealDelay]="i * 80"
+          >
+            <ng-container *ngTemplateOutlet="card; context: { $implicit: project }" />
+          </a>
+        } @else {
+          <div class="project-card-link" appScrollReveal [revealDelay]="i * 80">
+            <ng-container *ngTemplateOutlet="card; context: { $implicit: project }" />
           </div>
-
-          @if (project.logo) {
-            <div class="project-logo-wrap">
-              <img class="project-logo" [src]="project.logo" [alt]="'Logo de ' + project.name">
-            </div>
-          }
-
-          <h3>{{ project.name }}</h3>
-          <p>{{ project.description }}</p>
-
-          @if (project.highlight) {
-            <p class="project-highlight">{{ project.highlight }}</p>
-          }
-
-          @if (project.client) {
-            <p class="project-client">Cliente: {{ project.client }}</p>
-          }
-
-          <div class="chip-list">
-            @for (item of project.stack; track item) {
-              <span class="chip">{{ item }}</span>
-            }
-          </div>
-        </article>
-        </a>
+        }
       }
     </div>
   </div>
 </section>
+
+<ng-template #card let-project>
+  <article class="project-card">
+    <div class="project-topline">
+      <span>Proyecto destacado / cliente real</span>
+      @if (project.url) {
+        <span class="project-cta">Abrir sitio</span>
+      }
+    </div>
+
+    @if (project.logo) {
+      <div class="project-logo-wrap">
+        <img class="project-logo" [src]="project.logo" [alt]="'Logo de ' + project.name">
+      </div>
+    }
+
+    <h3>{{ project.name }}</h3>
+    <p>{{ project.description }}</p>
+
+    @if (project.highlight) {
+      <p class="project-highlight">{{ project.highlight }}</p>
+    }
+
+    @if (project.client) {
+      <p class="project-client">Cliente: {{ project.client }}</p>
+    }
+
+    <div class="chip-list">
+      @for (item of project.stack; track item) {
+        <span class="chip">{{ item }}</span>
+      }
+    </div>
+  </article>
+</ng-template>
