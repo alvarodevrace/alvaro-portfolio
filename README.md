@@ -51,7 +51,7 @@ Led "Noches Diners" app (Angular + SQL Server). Integrated IBM Watson chatbots. 
 
 ## Featured Project
 
-**[Jauría CrossFit — Business Management System](https://jauriacrossfitness.com)**
+**Jauría CrossFit — Business Management System**
 
 Full SaaS for a CrossFit gym built from scratch and deployed to production:
 Angular 18 admin panel · NestJS BFF · Supabase · 9 n8n automation workflows
