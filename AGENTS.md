@@ -1,8 +1,8 @@
 # AGENTS.md — Portfolio Personal (alvaro-portfolio)
 
-> Instrucciones para opencode (Alvaro2.0) operando en el repo `alvarodevrace/alvaro-portfolio`.
+> Instrucciones para agentes de código que operan en el repo `alvarodevrace/alvaro-portfolio`.
 > Repo root: `Portfolio/` — la app Angular vive en `alvaro-portfolio/`.
-> Lee también `../../AGENTS.md` (reglas absolutas del workspace) y `../../vault/portfolio/00-Index/INDEX.md` antes de este archivo.
+> Lee también `../vault/portfolio/00-Index/INDEX.md` antes de este archivo.
 
 ## Proyecto
 
